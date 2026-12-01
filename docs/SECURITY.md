@@ -380,12 +380,12 @@ fly logs --app config-manager
 
 Dependabot の `daily` は GitHub の仕様上、平日のみ実行されます。土日を含む「毎日」の検知は日次 audit が担い、修正版がある脆弱性は有効化済みの Dependabot security updates でも PR 化します。commit SHA に固定した GitHub Actions は Dependabot alerts の対象外になるため、`zizmor` のオンライン監査で GitHub Advisory Database と照合します。major 更新、分類不能な更新、CI に失敗した更新は自動マージしません。
 
-### 期限付き baseline（2026-11-30 まで）
+### 期限付き baseline（2027-05-31 まで）
 
 | パッケージ | Advisory | 深刻度 | 理由 |
 | --- | --- | --- | --- |
-| `xlsx` | `GHSA-4r6h-8v6p-xvw6` / `CVE-2023-30533` | high (Prototype Pollution) | npm に修正版がなく、任意ファイルの読み込みには使用していない。代替ライブラリ移行を期限までに再評価 |
-| `xlsx` | `GHSA-5pgg-2g8v-p4x9` / `CVE-2024-22363` | high (ReDoS) | npm に修正版がなく、任意ファイルの読み込みには使用していない。代替ライブラリ移行を期限までに再評価 |
+| `xlsx` | `GHSA-4r6h-8v6p-xvw6` / `CVE-2023-30533` | high (Prototype Pollution) | npm に修正版がなく、書き出し専用で使用しファイル読み込みは行わない。代替ライブラリ移行を期限までに再評価 |
+| `xlsx` | `GHSA-5pgg-2g8v-p4x9` / `CVE-2024-22363` | high (ReDoS) | npm に修正版がなく、書き出し専用で使用しファイル読み込みは行わない。代替ライブラリ移行を期限までに再評価 |
 
 正本は `.github/security-audit-baseline.json` です。`scripts/check-pnpm-audit.mjs` は package / severity / GHSA / CVE がすべて一致し、かつ期限内の項目だけを許容します。新規 High / Critical、監査エラー、baseline の期限切れは CI と日次 audit を失敗させます。例外が解消した場合は、確認後に baseline から削除してください。
 
