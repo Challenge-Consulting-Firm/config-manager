@@ -9,8 +9,8 @@
         "CVE-2023-30533"
       ],
       "advisory": "https://github.com/advisories/GHSA-4r6h-8v6p-xvw6",
-      "reason": "npm では修正版が公開されておらず、任意ファイルの読み込みには使用していないため。代替ライブラリへの移行を期限までに再評価する。",
-      "expiresOn": "2026-11-30"
+      "reason": "npm では修正版が公開されておらず、本アプリでは Excel の書き出し（json_to_sheet / aoa_to_sheet / writeFile）にのみ使用し、ファイルの読み込み（read / readFile）を行わないため影響しない。代替ライブラリへの移行を期限までに再評価する。",
+      "expiresOn": "2027-05-31"
     },
     {
       "package": "xlsx",
@@ -20,8 +20,8 @@
         "CVE-2024-22363"
       ],
       "advisory": "https://github.com/advisories/GHSA-5pgg-2g8v-p4x9",
-      "reason": "npm では修正版が公開されておらず、任意ファイルの読み込みには使用していないため。代替ライブラリへの移行を期限までに再評価する。",
-      "expiresOn": "2026-11-30"
+      "reason": "npm では修正版が公開されておらず、本アプリでは Excel の書き出し（json_to_sheet / aoa_to_sheet / writeFile）にのみ使用し、ファイルの読み込み（read / readFile）を行わないため影響しない。代替ライブラリへの移行を期限までに再評価する。",
+      "expiresOn": "2027-05-31"
     }
   ]
 }

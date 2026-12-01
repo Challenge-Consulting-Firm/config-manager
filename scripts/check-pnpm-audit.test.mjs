@@ -43,7 +43,7 @@ test("期限内の xlsx 既知2件だけなら成功する", () => {
       advisory({ packageName: "xlsx", ghsa: "GHSA-5pgg-2g8v-p4x9", cves: ["CVE-2024-22363"] }),
     ),
     baseline,
-    today: "2026-11-30",
+    today: "2027-05-31",
   });
   assert.equal(result.ok, true);
   assert.equal(result.matched.length, 2);
@@ -54,7 +54,7 @@ test("期限の翌日は既知 advisory でも失敗する", () => {
   const result = evaluateAudit({
     report: report(advisory({ packageName: "xlsx", ghsa: "GHSA-4r6h-8v6p-xvw6", cves: ["CVE-2023-30533"] })),
     baseline,
-    today: "2026-12-01",
+    today: "2027-06-01",
   });
   assert.equal(result.ok, false);
   assert.equal(result.expired.length, 2);
