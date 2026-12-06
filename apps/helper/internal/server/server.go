@@ -657,23 +657,39 @@ func writeJSON(w http.ResponseWriter, status int, v any) {
 	_ = enc.Encode(v)
 }
 
+// devLocalOrigins は開発用 SPA（Vite / BFF）の origin。
+var devLocalOrigins = []string{
+	"http://localhost:3000",
+	"http://127.0.0.1:3000",
+	"http://localhost:5173",
+	"http://127.0.0.1:5173",
+}
+
 // DefaultAllowedOrigins は既定の許可 Origin リストを構築する。
 // 優先順位: ビルド時注入 origin > PUBLIC_BASE_URL 環境変数 > 開発用 localhost。
 // 配布バイナリでは本番 SPA の origin をビルド時に埋め込む（BuildTimeAllowedOrigin）。
 // 起動時に PUBLIC_BASE_URL が設定されていれば追加で許可する（staging 切替等）。
+//
+// 開発用 localhost は、本番 origin を埋め込んでいない開発ビルドでだけ許可する。
+// 配布バイナリで許可すると、利用者の PC の 3000 / 5173 番で動く無関係な
+// 開発サーバ（悪意ある依存パッケージを含む）のページから /api/fetch を呼べ、
+// ヘルパーを社内機器への telnet / SSH の踏み台にされるため。
+// 配布バイナリで開発用 SPA から呼ぶ必要がある場合は --allow-origin で明示する。
 func DefaultAllowedOrigins() []string {
-	origins := []string{
-		"http://localhost:3000",
-		"http://127.0.0.1:3000",
-		"http://localhost:5173",
-		"http://127.0.0.1:5173",
-	}
+	return defaultAllowedOrigins(BuildTimeAllowedOrigin)
+}
+
+func defaultAllowedOrigins(buildTime string) []string {
+	var origins []string
 	// ビルド時注入された本番 origin。ドメイン移行期間に旧 URL と新 URL の
 	// 両方から呼べるよう、カンマ区切りで複数指定できる。
-	for _, bt := range strings.Split(BuildTimeAllowedOrigin, ",") {
+	for _, bt := range strings.Split(buildTime, ",") {
 		if bt = strings.TrimSpace(bt); bt != "" {
 			origins = append(origins, originOf(bt))
 		}
+	}
+	if len(origins) == 0 {
+		origins = append(origins, devLocalOrigins...)
 	}
 	// 起動時の環境変数（上書き・追加用）。
 	if pub := strings.TrimSpace(os.Getenv("PUBLIC_BASE_URL")); pub != "" {
