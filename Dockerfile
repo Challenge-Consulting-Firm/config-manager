@@ -7,7 +7,7 @@ WORKDIR /app
 # Install pnpm with the npm bundled in the Node image. corepack is deliberately
 # not used: Node 26 images no longer ship it, so the next LTS bump would break
 # this layer (#73). Version must match package.json#packageManager.
-RUN npm i -g pnpm@9.0.0
+RUN npm i -g pnpm@10.34.10
 
 # Install workspace manifests + lockfile first for better layer caching.
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml tsconfig.base.json ./
@@ -32,7 +32,7 @@ WORKDIR /app
 ENV NODE_ENV=production
 
 # Same as the build stage: no corepack. Version must match package.json#packageManager.
-RUN npm i -g pnpm@9.0.0
+RUN npm i -g pnpm@10.34.10
 
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY apps/bff/package.json apps/bff/
