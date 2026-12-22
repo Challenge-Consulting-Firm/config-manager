@@ -13,7 +13,7 @@
 
 ## コーディング規約
 
-- パッケージマネージャは `pnpm`（`packageManager: pnpm@9.0.0`）。`npm` / `yarn` は使わない。
+- パッケージマネージャは `pnpm`（`packageManager: pnpm@10.34.10`）。`npm` / `yarn` は使わない。
 - 変更後は必ず以下を実行して確認すること:
   ```bash
   pnpm -r run typecheck

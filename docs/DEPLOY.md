@@ -28,7 +28,7 @@
 | ツール | 必須バージョン | 確認コマンド |
 | --- | --- | --- |
 | Node.js | 20 以上 | `node -v` |
-| pnpm | 9.0.0 (`packageManager` に固定) | `pnpm -v` |
+| pnpm | 10.34.10 (`packageManager` に固定) | `pnpm -v` |
 | Docker | 最新版 (ローカル検証時のみ) | `docker version` |
 | fly CLI | 最新版 | `fly version` |
 
