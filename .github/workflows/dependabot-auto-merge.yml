@@ -1,7 +1,9 @@
 name: Dependabot Auto-merge
 
 on:
-  pull_request_target:
+  # 公開リポジトリの pull_request_target は GitHub の既定ポリシーで起動前に拒否される。
+  # secrets も base 側のコードも不要なため、GitHub 公式例と同じ pull_request を使う。
+  pull_request:
     types: [opened, reopened, synchronize]
 
 permissions:
